@@ -1,0 +1,24 @@
+---
+description: Chạy nhanh workflow trả thưởng bonus (ZIP → UPDATE TRA THUONG dd.mm.yyyy.xlsx) khi user nhắc cụm ngắn
+alwaysApply: false
+---
+# Workflow “trả thưởng / UPDATE TRA THUONG” (shortcut)
+
+Khi người dùng **chỉ cần nhắc** tới việc chạy báo cáo trả thưởng (ví dụ: *“update trả thưởng”*, *“chạy tra thưởng”*, *“làm workflow bonus”*, *“UPDATE TRA THUONG”*, *“chạy pipeline minimax tra thưởng”*) mà **không** mô tả từng bước — coi như yêu cầu **chạy trọn pipeline** đã có trong repo.
+
+## Việc cần làm ngay
+
+1. **Chạy script** (từ thư mục `c:\LINH\minimax`), không để user tự gõ lệnh nếu họ không muốn:
+   ```text
+   python scripts\run_tra_thuong_pipeline.py
+   ```
+   - Mặc định: `--work-root` = `c:\LINH\minimax\trathuong`; lấy **`*.zip` mới nhất** trong đó; `CodeRep.xlsx` mặc định **`c:\LINH\minimax\CodeRep.xlsx`** (gốc repo). **Không POST webhook n8n** (mặc định tắt; opt-in: `--webhook` hoặc `--webhook-url`; URL: `TRA_THUONG_WEBHOOK_URL` hoặc xem `WORKFLOW_TRA_THUONG_BONUS.md`). **Sau đó** script **xóa ZIP và thư mục giải nén** — trong `trathuong` chỉ còn **`UPDATE TRA THUONG dd.mm.yyyy.xlsx`** (bản sao `saletotal` vẫn giữ).
+   - Nếu user nêu rõ file ZIP: thêm `--zip "đường dẫn đầy đủ"`.
+2. **Báo kết quả**: đường dẫn file trong `trathuong`, bản sao trong `saletotal` (`UPDATE TRA THUONG dd.mm.yyyy.xlsx`), số dòng (nếu có), và dòng **`Webhook: skipped`** (mặc định) hoặc **`Webhook OK:`** / **cảnh báo webhook** nếu user bật gửi.
+3. Nếu lỗi (thiếu ZIP, thiếu `lxml`, file khóa): xử lý theo `WORKFLOW_TRA_THUONG_BONUS.md` (pip install, đóng Excel).
+
+## Chi tiết đầy đủ
+
+- `c:\LINH\minimax\WORKFLOW_TRA_THUONG_BONUS.md`
+
+Không hỏi lại “bạn có muốn chạy workflow không?” nếu ý đã rõ từ cụm ngắn trên.

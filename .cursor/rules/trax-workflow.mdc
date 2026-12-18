@@ -1,0 +1,24 @@
+---
+description: Chạy workflow Trax (data - *.xlsx + UPDATE TRAX mẫu → UPDATE TRAX dd.mm.yyyy.xlsx, webhook, dọn trax) khi user nhắc cụm ngắn
+alwaysApply: false
+---
+# Workflow “Trax / UPDATE TRAX” (shortcut)
+
+Khi người dùng **chỉ cần nhắc** tới việc chạy báo cáo Trax (ví dụ: *“update TRAX”*, *“chạy workflow Trax”*, *“làm UPDATE TRAX”*, *“pipeline Trax”*, *“WORKFLOW_TRAX”*) mà **không** mô tả từng bước — coi như yêu cầu **chạy trọn pipeline** đã có trong repo.
+
+## Việc cần làm ngay
+
+1. **Chạy script** (từ thư mục `c:\LINH\minimax`):
+   ```text
+   python scripts\run_trax_pipeline.py
+   ```
+   - Mặc định: `--work-root` = `c:\LINH\minimax\trax`; lấy **`data - *.xlsx` mới nhất** làm nguồn (sheet **`Export`**); workbook mẫu **`UPDATE TRAX*.xlsx` mới nhất**. Ghi **`Sheet1`** 4 cột (giá trị), lưu **`UPDATE TRAX dd.mm.yyyy.xlsx`**, **gỡ `externalLinks`**. **POST** webhook: **`flow`** = `trax`, **`metadata`** JSON (có **`sheet2_preview`**: text + `reps`), **`file`** xlsx — giống kiểu Tra thưởng; headers **`X-MM-*`**. **URL mặc định webhook-test**; Production: `--webhook-production` hoặc **`TRAX_WEBHOOK_URL`**. **Không** chép `saletotal`. Cuối cùng **dọn** `trax`, chỉ giữ file kết quả.
+   - Nếu user nêu rõ file: `--data "…"` và/hoặc `--template "…"`.
+2. **Báo kết quả**: đường dẫn file `UPDATE TRAX dd.mm.yyyy.xlsx`, số dòng, **`Webhook OK:`** hoặc cảnh báo webhook, và file đã xóa (nếu có lỗi xóa do file đang mở).
+3. Nếu lỗi (thiếu `data - *.xlsx`, thiếu mẫu `UPDATE TRAX`, thiếu cột `Export`, file khóa): xem `WORKFLOW_TRAX.md`.
+
+## Chi tiết đầy đủ
+
+- `c:\LINH\minimax\WORKFLOW_TRAX.md`
+
+Không hỏi lại “bạn có muốn chạy workflow không?” nếu ý đã rõ từ cụm ngắn trên.

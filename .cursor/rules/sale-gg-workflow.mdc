@@ -1,0 +1,24 @@
+---
+description: Chạy nhanh workflow SALE_GG (data*.xlsx → … (SALE_GG).xlsx) khi user nhắc cụm ngắn
+alwaysApply: false
+---
+# Workflow “SALE_GG / sale giga” (shortcut)
+
+Khi người dùng **chỉ cần nhắc** tới việc chạy SALE Giga (ví dụ: *“chạy sale giga”*, *“chạy SALE_GG”*, *“workflow sale gg”*) mà **không** mô tả từng bước — coi như yêu cầu **chạy trọn pipeline**.
+
+## Việc cần làm ngay
+
+1. **Chạy script** (từ repo minimax):
+   ```text
+   python scripts\run_sale_gg_workflow.py
+   ```
+   - Mặc định: lấy **`data*.xlsx` mới nhất** trong `salegg` (vd. `data (11).xlsx`), sheet **`Export`**; Q4 `2026-10`..`12`; **không** gộp Q1; chép bản sao vào **`saletotal`**; **giữ** nguồn `data*` / `SALE DATA` (chỉ xóa legacy `SalesData_CHC_QTD*`).
+   - Nếu user nêu rõ file: thêm `--input "đường dẫn đầy đủ"`.
+2. **Báo kết quả**: file `… (SALE_GG).xlsx` trong `salegg`, bản sao `saletotal`, sheets Sheet1–Sheet5.
+3. Nếu lỗi (thiếu `data*.xlsx`, thiếu cột, file khóa): xem `WORKFLOW_SALE_GG.md`.
+
+## Chi tiết đầy đủ
+
+- `WORKFLOW_SALE_GG.md`
+
+Không hỏi lại “bạn có muốn chạy workflow không?” nếu ý đã rõ từ cụm ngắn trên.
